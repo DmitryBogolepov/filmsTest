@@ -1,0 +1,18 @@
+<header class="header">
+  <div class="container">
+    <nav class="navigation">
+      <div class="header__logo"><img src="../../../../assets/images/technology.png" alt="logo"></div>
+      <button class="burger" (click)="toggleMenu()">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+      <ul class="header__nav-list" [class.active]="menuOpen">
+        <li><a class="header__nav-text" routerLink="/">Фильмы</a></li>
+        <li><a class="header__nav-text">Сериалы</a></li>
+        <li><a class="header__nav-text">Мультфильмы</a></li>
+        <li><a class="header__nav-text">Избранное</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>

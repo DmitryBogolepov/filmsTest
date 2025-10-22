@@ -1,0 +1,115 @@
+@import "../../../../assets/styles/variables";
+
+.header {
+  padding: 16px 0;
+  background-color: $dark-blue-bg;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+
+  .container {
+    .navigation {
+      display: flex;
+      align-items: center;
+      justify-content: start;
+
+      .header__logo {
+        img {
+          width: 40px;
+          height: 40px;
+        }
+
+        margin-right: 30px;
+      }
+      .burger {
+        display: none;
+        flex-direction: column;
+        justify-content: space-between;
+        width: 24px;
+        height: 18px;
+        background: none;
+        border: none;
+        cursor: pointer;
+        padding: 0;
+        z-index: 15;
+        span {
+          display: block;
+          height: 2px;
+          width: 100%;
+          background-color: white;
+          border-radius: 2px;
+          transition: all 0.3s ease;
+        }
+      }
+      .header__nav-list {
+        display: flex;
+        align-items: center;
+        gap: 26px;
+        list-style: none;
+        &.active span:nth-child(1) {
+          transform: translateY(8px) rotate(45deg);
+        }
+        &.active span:nth-child(2) {
+          opacity: 0;
+        }
+        &.active span:nth-child(3) {
+          transform: translateY(-8px) rotate(-45deg);
+        }
+        .header__nav-text {
+          color: $gray-text;
+          transition-duration: 0.3s;
+          font-size: 16px;
+          cursor: pointer;
+          font-weight: 500;
+          font-family: Roboto, sans-serif;
+
+          &:hover {
+            color: #ffff;
+          }
+        }
+      }
+    }
+  }
+}
+
+@media (max-width: 425px) {
+
+  .header {
+    .container {
+      .navigation {
+        justify-content: space-between;
+        .burger {
+          display: flex;
+        }
+        .header__nav-list {
+          position: absolute;
+          top: 0;
+          right: 0;
+          background-color: $blue-bg;
+          flex-direction: column;
+          align-items: flex-start;
+          width: 200px;
+          padding: 16px;
+          border-bottom-left-radius: 10px;
+          transform: translateY(-20px);
+          opacity: 0;
+          pointer-events: none;
+          transition: all 0.3s ease;
+          z-index: 10;
+
+          &.active {
+            transform: translateY(0);
+            opacity: 1;
+            pointer-events: all;
+          }
+          li {
+            width: 100%;
+            padding: 8px 0;
+
+            .header__nav-text {
+              font-size: 14px;
+            }
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,12 @@
+<div class="card">
+  <div
+    class="card__bg-img"
+    [ngStyle]="{'background-image': 'url(' + film.image + ')'}"
+  ></div>
+  <div class="card__info">
+    <div class="card__info-name">{{film.name}}</div>
+
+    <div class="card__info-year">{{film.year}}</div>
+  </div>
+  <div class="card__info-rating">{{film.rating}}</div>
+</div>

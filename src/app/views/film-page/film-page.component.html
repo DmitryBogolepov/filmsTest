@@ -1,0 +1,28 @@
+<div class="film-page" *ngIf="film">
+  <div class="container">
+    <div class="film-page__poster">
+      <img [src]="film.Poster" [alt]="film.Title" />
+    </div>
+    <div class="film-page__info">
+      <h1 class="film-page__title">{{ film.Title }}</h1>
+      <p class="film-page__info-text"><strong>Год:</strong> {{ film.Year }}</p>
+      <p class="film-page__info-text"><strong>Рейтинг IMDb:</strong> {{ film.imdbRating }}</p>
+      <p class="film-page__info-text"><strong>Жанр:</strong> {{ film.Genre }}</p>
+      <p class="film-page__info-text"><strong>Режиссер:</strong> {{ film.Director }}</p>
+      <p class="film-page__info-text"><strong>Сценарист:</strong> {{ film.Writer }}</p>
+      <p class="film-page__info-text"><strong>Актеры:</strong> {{ film.Actors }}</p>
+      <p class="film-page__info-text"><strong>Премьера:</strong> {{ film.Released }}</p>
+      <p class="film-page__info-text"><strong>Продолжительность:</strong> {{ film.Runtime }}</p>
+      <p class="film-page__info-text"><strong>Язык:</strong> {{ film.Language }}</p>
+      <p class="film-page__info-text"><strong>Страна:</strong> {{ film.Country }}</p>
+      <p class="film-page__info-text"><strong>Награды:</strong> {{ film.Awards }}</p>
+      <p class="film-page__info-text"><strong>Сюжет:</strong> {{ film.Plot }}</p>
+      <p class="film-page__info-text"><strong>BoxOffice:</strong> {{ film.BoxOffice }}</p>
+      <p class="film-page__info-text"><strong>Metascore:</strong> {{ film.Metascore }}</p>
+    </div>
+  </div>
+  <div *ngIf="!film">
+    <p>Фильм не выбран</p>
+  </div>
+</div>
+

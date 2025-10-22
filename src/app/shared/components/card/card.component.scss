@@ -1,0 +1,89 @@
+@import "../../../../assets/styles/variables";
+.card {
+  position: relative;
+  width: 400px;
+  height: 500px;
+  border-radius: 10px;
+  overflow: hidden;
+  cursor: pointer;
+  .card__bg-img {
+    width: 100%;
+    height: 100%;
+    background-repeat: no-repeat;
+    background-position: center;
+    background-size: cover;
+    transition: transform 0.4s ease;
+  }
+  .card__info {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    align-items: start;
+    color: white;
+    opacity: 0;
+    background-color: transparent;
+    padding: 20px;
+    text-align: center;
+    transition: opacity 0.3s ease, background-color 0.3s ease;
+    .card__info-name {
+      font-size: 22px;
+      font-weight: bold;
+      margin-bottom: 5px;
+      background-color: transparent;
+    }
+    .card__info-year {
+      font-size: 16px;
+      opacity: 0.9;
+      background-color: transparent;
+    }
+  }
+  .card__info-rating {
+    position: absolute;
+    top: 20px;
+    right: 20px;
+    background-color: #497e49;
+    border-radius: 10px;
+    font-size: 26px;
+    color: white;
+    padding: 6px 12px;
+    opacity: 0;
+    transition-duration: 0.3s;
+    font-weight: bold;
+  }
+  &:hover {
+    .card__bg-img {
+      transform: scale(1.05);
+    }
+    .card__info-rating {
+      opacity: 1;
+    }
+    .card__info, {
+      opacity: 1;
+      background-color: rgba(0, 0, 0, 0.6);
+    }
+  }
+}
+
+@media screen and (max-width: 768px){
+  .card{
+    width: 350px;
+    height: 450px;
+  }
+}
+@media screen and (max-width: 425px){
+  .card{
+    width: 380px;
+  }
+}
+@media screen and (max-width: 375px){
+  .card{
+    width: 330px;
+  }
+}
+@media screen and (max-width: 320px){
+  .card{
+    width: 300px;
+  }
+}

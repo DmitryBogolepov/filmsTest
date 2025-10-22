@@ -1,0 +1,68 @@
+@import "../../../assets/styles/variables";
+
+.film-page {
+
+  padding: 60px 0;
+  background-color: $dark-blue-bg;
+  color: $gray-text;
+
+  .container {
+    display: flex;
+    gap: 30px;
+
+    .film-page__poster {
+      width: 400px;
+      height: 100%;
+      img {
+        width: 100%;
+        border-radius: 10px;
+        object-fit: cover;
+      }
+    }
+
+    .film-page__info {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      .film-page__title {
+        font-size: 32px;
+        margin-bottom: 10px;
+        color: white;
+      }
+      .film-page__info-text {
+        font-size: 16px;
+        line-height: 1.5;
+        margin: 0;
+        strong {
+          font-weight: 600;
+        }
+      }
+    }
+  }
+
+  @media (max-width: 768px) {
+    flex-direction: column;
+    .film-page__poster {
+      width: 100%;
+    }
+    .film-page__info-text {
+      line-height: 1.3;
+    }
+  }
+  @media (max-width: 425px) {
+    .container {
+      flex-direction: column;
+    }
+  }
+  @media (max-width: 375px) {
+    .film-page__poster {
+      width: 345px;
+    }
+  }
+  @media (max-width: 320px) {
+    .film-page__poster {
+      width: 290px;
+    }
+  }
+}
